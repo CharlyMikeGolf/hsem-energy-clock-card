@@ -1,0 +1,14 @@
+name: Validate
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check dist/hsem-energy-clock-card.js
+      - run: node tests/card.cjs
+      - uses: hacs/action@main
+        with:
+          category: plugin
